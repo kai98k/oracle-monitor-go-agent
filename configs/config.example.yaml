@@ -1,0 +1,47 @@
+# Oracle Monitor Configuration Example
+# Copy this file to config.yaml and modify the values for your environment.
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+database:
+  host: "your-oracle-host"        # Oracle database hostname or IP
+  port: 1521                       # Oracle listener port
+  service_name: "ORCL"             # Oracle service name
+  username: "monitor_user"         # Monitoring user (see README for required grants)
+  password: ""                     # Read from DB_PASSWORD environment variable
+
+metrics:
+  enabled: true        # Enable metrics collection
+  interval: 60         # Collection interval (seconds)
+  thresholds:          # Alert thresholds
+    tablespace: 80     # Tablespace usage threshold (%)
+    cursor: 80         # Cursor usage threshold (%)
+    session: 80        # Session usage threshold (%)
+    process: 80        # Process usage threshold (%)
+
+# Alert Log Monitoring
+alertlog:
+  enabled: true
+  path: "/path/to/alert_<SID>.log"   # Alert log path (see deployment guide for how to find it)
+  interval: 30         # Check interval (seconds)
+  max_lines: 100       # Max recent error lines to retain
+  # patterns:          # Custom error patterns (optional, defaults include ORA-*, ERROR, FATAL, etc.)
+  #   - "ORA-\\d{5}"
+  #   - "(?i)error"
+  #   - "(?i)fatal"
+
+# Backup Status Monitoring
+backup:
+  enabled: true
+  interval: 3600       # Check interval (seconds), default 1 hour
+  max_age_hours: 48    # Max backup age (hours) before alerting
+  check_archive: true  # Check archive log backups
+
+logging:
+  level: "info"
+  output_path: "./logs/agent.log"
+  max_size: 100      # MB
+  max_backups: 3     # Keep 3 rotated files
+  max_age: 7         # Retain for 7 days

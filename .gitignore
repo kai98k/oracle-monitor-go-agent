@@ -27,6 +27,19 @@ go.work.sum
 # env file
 .env
 
+# Real config files (only config.example.yaml should be committed)
+configs/config*.yaml
+!configs/config.example.yaml
+config.yaml
+
+# Compiled binaries
+oracle-monitor
+oracle-monitor-*
+
+# Logs
+logs/
+*.log
+
 # Editor/IDE
 # .idea/
 # .vscode/
